@@ -1,0 +1,25 @@
+{
+  "policy": {
+    "term": 10,
+    "premium": 1200,
+    "allocation": [0.7, 1.02, 1.02, 1.02, 1.02, 1.12, 1.02],
+    "bid_offer_spread": 0.05,
+    "management_charge": 0.012,
+    "death_benefit_multiple": 1.1,
+    "surrender_penalty": [0.25, 0.2, 0.15, 0.1, 0.05, 0.0]
+  },
+  "basis": {
+    "unit_growth": 0.07,
+    "non_unit_interest": 0.04,
+    "risk_discount_rate": 0.1,
+    "mortality": "AM92",
+    "entry_age": 40,
+    "lapse": [0.12, 0.08, 0.06, 0.05, 0.04],
+    "initial_expense": 350,
+    "initial_expense_pct": 0.15,
+    "renewal_expense": 60,
+    "renewal_expense_pct": 0.01,
+    "expense_inflation": 0.04
+  },
+  "zeroise": true
+}
