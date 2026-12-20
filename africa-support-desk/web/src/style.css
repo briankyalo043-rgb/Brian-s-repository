@@ -1,0 +1,12 @@
+/* System fonts only. No web font download on slow mobile data. */
+.v-application {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', Arial, sans-serif !important;
+}
+
+html {
+  overflow-y: auto;
+}
+
+.fill {
+  height: 100dvh;
+}

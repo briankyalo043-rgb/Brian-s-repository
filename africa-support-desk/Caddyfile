@@ -1,0 +1,14 @@
+{$DOMAIN} {
+	# Smaller downloads for people on mobile data.
+	encode zstd gzip
+
+	# Live messages (WebSocket) go to Centrifugo.
+	handle /connection/* {
+		reverse_proxy centrifugo:8000
+	}
+
+	# Everything else is the desk.
+	handle {
+		reverse_proxy desk:3000
+	}
+}

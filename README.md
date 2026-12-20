@@ -6,3 +6,6 @@ INTRO: Repository illustrating different model units and toolkit in the actuaria
 
 ## ai-studio-stack
 FreeLLMAPI, VoiceStudio and OpenMontage wired together as one small AI video studio: local narration and voice cloning, free images and clips, and a plugin for OpenMontage. See [ai-studio-stack/README.md](ai-studio-stack/README.md). This folder is AGPL-3.0 (see its own LICENSE), separate from the rest of the repo.
+
+## africa-support-desk
+An open customer-support chat desk for African businesses: Vue 3 + Vuetify agent inbox, a customer chat page, live messages through Centrifugo, SQLite storage, and English, Kiswahili and French screens. AI only drafts replies for a human agent to edit and send, and AI-assisted replies are labelled. Includes guides on which GitHub repos to gather from, free AI options, and hosting on African servers. See [africa-support-desk/README.md](africa-support-desk/README.md).

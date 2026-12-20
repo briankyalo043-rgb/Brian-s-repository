@@ -1,0 +1,56 @@
+{
+  "common": {
+    "language": "Language",
+    "signOut": "Sign out",
+    "send": "Send"
+  },
+  "login": {
+    "title": "Agent sign in",
+    "subtitle": "Support desk",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "error": "Wrong email or password"
+  },
+  "inbox": {
+    "waiting": "Waiting",
+    "mine": "Mine",
+    "resolved": "Resolved",
+    "empty": "No conversations here yet",
+    "pick": "Pick a conversation",
+    "claim": "Take this chat",
+    "release": "Give back",
+    "resolve": "Mark resolved",
+    "aiDraft": "AI draft",
+    "aiDraftHint": "A draft is only a starting point. Edit it before you send.",
+    "typeReply": "Type your reply",
+    "claimToReply": "Take this chat to reply",
+    "claimedBy": "Handled by {name}",
+    "live": "Live",
+    "reconnecting": "Reconnecting",
+    "enableAlerts": "Turn on alerts",
+    "newChat": "New chat waiting",
+    "aiFailed": "Could not get a draft. Try again.",
+    "alreadyClaimed": "Someone else just took this chat"
+  },
+  "thread": {
+    "aiAssisted": "AI-assisted",
+    "system": {
+      "agent_joined": "{name} joined the chat",
+      "agent_left": "{name} left the chat",
+      "chat_resolved": "{name} marked this chat as resolved"
+    }
+  },
+  "widget": {
+    "title": "Chat with {business}",
+    "yourName": "Your name",
+    "namePlaceholder": "Optional",
+    "start": "Start chatting",
+    "typeMessage": "Type a message",
+    "disclosure": "Our team replies here. Some replies are drafted with AI and always checked by a person before they are sent.",
+    "waiting": "We got your message. Someone will reply soon.",
+    "resolvedBanner": "This chat is closed. Write again to reopen it.",
+    "unknownBusiness": "We could not find this business",
+    "error": "Something went wrong. Please try again."
+  }
+}

@@ -1,0 +1,28 @@
+name: africa-support-desk
+
+on:
+  push:
+    branches: [main]
+    paths: ["africa-support-desk/**", ".github/workflows/africa-support-desk.yml"]
+  pull_request:
+    paths: ["africa-support-desk/**", ".github/workflows/africa-support-desk.yml"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: africa-support-desk
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: africa-support-desk/package-lock.json
+      - name: Install
+        run: npm ci
+      - name: API tests
+        run: npm test
+      - name: Build web app
+        run: npm run build

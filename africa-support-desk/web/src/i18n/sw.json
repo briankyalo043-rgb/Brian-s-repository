@@ -1,0 +1,56 @@
+{
+  "common": {
+    "language": "Lugha",
+    "signOut": "Toka",
+    "send": "Tuma"
+  },
+  "login": {
+    "title": "Ingia kama wakala",
+    "subtitle": "Dawati la msaada",
+    "email": "Barua pepe",
+    "password": "Nenosiri",
+    "submit": "Ingia",
+    "error": "Barua pepe au nenosiri si sahihi"
+  },
+  "inbox": {
+    "waiting": "Zinazosubiri",
+    "mine": "Zangu",
+    "resolved": "Zilizotatuliwa",
+    "empty": "Hakuna mazungumzo hapa bado",
+    "pick": "Chagua mazungumzo",
+    "claim": "Chukua mazungumzo haya",
+    "release": "Rudisha",
+    "resolve": "Weka kuwa yametatuliwa",
+    "aiDraft": "Rasimu ya AI",
+    "aiDraftHint": "Rasimu ni mwanzo tu. Ihariri kabla ya kutuma.",
+    "typeReply": "Andika jibu lako",
+    "claimToReply": "Chukua mazungumzo ili ujibu",
+    "claimedBy": "Anashughulikia: {name}",
+    "live": "Moja kwa moja",
+    "reconnecting": "Inaunganisha tena",
+    "enableAlerts": "Washa arifa",
+    "newChat": "Kuna mazungumzo mapya",
+    "aiFailed": "Imeshindwa kupata rasimu. Jaribu tena.",
+    "alreadyClaimed": "Mtu mwingine amechukua mazungumzo haya"
+  },
+  "thread": {
+    "aiAssisted": "Imesaidiwa na AI",
+    "system": {
+      "agent_joined": "{name} amejiunga na mazungumzo",
+      "agent_left": "{name} ameondoka kwenye mazungumzo",
+      "chat_resolved": "{name} ameweka mazungumzo kuwa yametatuliwa"
+    }
+  },
+  "widget": {
+    "title": "Ongea na {business}",
+    "yourName": "Jina lako",
+    "namePlaceholder": "Si lazima",
+    "start": "Anza mazungumzo",
+    "typeMessage": "Andika ujumbe",
+    "disclosure": "Timu yetu hujibu hapa. Baadhi ya majibu huandaliwa kwa msaada wa AI na hukaguliwa na mtu kabla ya kutumwa.",
+    "waiting": "Tumepokea ujumbe wako. Mtu atakujibu hivi karibuni.",
+    "resolvedBanner": "Mazungumzo haya yamefungwa. Andika tena ili kuyafungua.",
+    "unknownBusiness": "Biashara hii haikupatikana",
+    "error": "Kuna tatizo. Tafadhali jaribu tena."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "common": {
+    "language": "Langue",
+    "signOut": "Se déconnecter",
+    "send": "Envoyer"
+  },
+  "login": {
+    "title": "Connexion agent",
+    "subtitle": "Centre d'assistance",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "error": "E-mail ou mot de passe incorrect"
+  },
+  "inbox": {
+    "waiting": "En attente",
+    "mine": "Les miennes",
+    "resolved": "Résolues",
+    "empty": "Aucune conversation ici pour l'instant",
+    "pick": "Choisissez une conversation",
+    "claim": "Prendre cette conversation",
+    "release": "Rendre",
+    "resolve": "Marquer comme résolue",
+    "aiDraft": "Brouillon IA",
+    "aiDraftHint": "Le brouillon n'est qu'un point de départ. Modifiez-le avant d'envoyer.",
+    "typeReply": "Écrivez votre réponse",
+    "claimToReply": "Prenez la conversation pour répondre",
+    "claimedBy": "Prise en charge par {name}",
+    "live": "En direct",
+    "reconnecting": "Reconnexion",
+    "enableAlerts": "Activer les alertes",
+    "newChat": "Nouvelle conversation en attente",
+    "aiFailed": "Impossible d'obtenir un brouillon. Réessayez.",
+    "alreadyClaimed": "Quelqu'un d'autre vient de prendre cette conversation"
+  },
+  "thread": {
+    "aiAssisted": "Assisté par IA",
+    "system": {
+      "agent_joined": "{name} a rejoint la conversation",
+      "agent_left": "{name} a quitté la conversation",
+      "chat_resolved": "{name} a marqué la conversation comme résolue"
+    }
+  },
+  "widget": {
+    "title": "Discuter avec {business}",
+    "yourName": "Votre nom",
+    "namePlaceholder": "Facultatif",
+    "start": "Démarrer la conversation",
+    "typeMessage": "Écrivez un message",
+    "disclosure": "Notre équipe répond ici. Certaines réponses sont rédigées avec l'aide de l'IA et toujours relues par une personne avant l'envoi.",
+    "waiting": "Nous avons reçu votre message. Quelqu'un vous répondra bientôt.",
+    "resolvedBanner": "Cette conversation est terminée. Écrivez à nouveau pour la rouvrir.",
+    "unknownBusiness": "Cette entreprise est introuvable",
+    "error": "Un problème est survenu. Veuillez réessayer."
+  }
+}
