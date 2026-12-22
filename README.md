@@ -9,3 +9,6 @@ FreeLLMAPI, VoiceStudio and OpenMontage wired together as one small AI video stu
 
 ## africa-support-desk
 An open customer-support chat desk for African businesses: Vue 3 + Vuetify agent inbox, a customer chat page, live messages through Centrifugo, SQLite storage, and English, Kiswahili and French screens. AI only drafts replies for a human agent to edit and send, and AI-assisted replies are labelled. Includes guides on which GitHub repos to gather from, free AI options, and hosting on African servers. See [africa-support-desk/README.md](africa-support-desk/README.md).
+
+## toolbox
+A categorised list of GitHub tools: video making, AI media, coding agents, ethical hacking, cyber defence and more. See [toolbox/README.md](toolbox/README.md).
