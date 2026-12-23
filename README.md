@@ -12,3 +12,6 @@ An open customer-support chat desk for African businesses: Vue 3 + Vuetify agent
 
 ## trading-desk
 My trading portfolio: a research-only desk for Claude Code with written risk rules (1% per trade, 3% daily loss limit, 3x max leverage) and study notes on order blocks and fair value gaps. No trading tool is connected and the strategy is not yet tested. See [trading-desk/README.md](trading-desk/README.md).
+
+## resources
+AI, video, marketing and email tools to explore. Trading tools are listed in [trading-desk/TOOLS.md](trading-desk/TOOLS.md). See [resources/README.md](resources/README.md).
