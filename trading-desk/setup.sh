@@ -15,6 +15,7 @@ git -C .claude/skills/digital-oracle checkout -q 8179524b0dda6020b1c3e2e9c925163
 
 cp "$HERE/DESK_RULES.md" DESK_RULES.md
 cp "$HERE/STRATEGY_NOTES.md" STRATEGY_NOTES.md
+cp "$HERE/WALLET_CHECKLIST.md" WALLET_CHECKLIST.md
 
 claude mcp add dexpaprika -- npx -y dexpaprika-mcp@2.10.0
 claude mcp add web3-research -- npx -y web3-research-mcp@1.0.5
