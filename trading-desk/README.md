@@ -10,7 +10,8 @@ A starter setup for Claude Code covering memecoins, perps and prediction markets
 | Rules | [DESK_RULES.md](DESK_RULES.md) |
 | Tool list | [TOOLS.md](TOOLS.md) |
 | Wallet checklist | [WALLET_CHECKLIST.md](WALLET_CHECKLIST.md) |
-| Strategy notes | [STRATEGY_NOTES.md](STRATEGY_NOTES.md), untested |
+| Strategy notes | [STRATEGY_NOTES.md](STRATEGY_NOTES.md) |
+| Backtest | [backtest](backtest/): no edge shown after costs |
 
 Run `bash setup.sh`, then `cd ai-trading-desk && claude`.
 
