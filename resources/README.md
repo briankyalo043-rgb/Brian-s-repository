@@ -33,3 +33,6 @@ Collected from TikTok posts, December 2026. Not installed or tested here. Tradin
 |---|---|---|
 | [claude-ads](https://github.com/AgriciDaniel/claude-ads) | Ad account audit skill for Claude Code | Check what account access it asks for |
 | [agentic-inbox](https://github.com/cloudflare/agentic-inbox) | Self-hosted email client with an AI agent | Review drafts before sending |
+
+## EveryGen (everygen.ai)
+No official GitHub repo found (searched 23 Dec 2026). It is a hosted service: MCP address `https://everygen.ai/api/mcp`, sign in with OAuth, paid plan. `everygen-ai.com` and its GitHub repo are a different company.
