@@ -1,6 +1,6 @@
 # Strategy notes: order blocks, fair value gaps, loss control
 
-Study notes in my own words. **Untested: no backtest or win rate yet.** The sources are about forex, so nothing here is shown to work on memecoins, perps or prediction markets. [DESK_RULES.md](DESK_RULES.md) wins over anything on this page.
+Study notes in my own words. **First [backtest](backtest/) on EURUSD showed no edge after costs.** The sources are about forex, so nothing here is shown to work on memecoins, perps or prediction markets. [DESK_RULES.md](DESK_RULES.md) wins over anything on this page.
 
 ## Before entry
 1. On 1H or higher, mark the trend, key levels and the liquidity price is likely heading for.
