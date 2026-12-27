@@ -14,3 +14,11 @@
 	path = tools/ESPresense
 	url = https://github.com/ESPresense/ESPresense.git
 	shallow = true
+[submodule "tools/taste-skill"]
+	path = tools/taste-skill
+	url = https://github.com/Leonxlnx/taste-skill.git
+	shallow = true
+[submodule "tools/gsap-skills"]
+	path = tools/gsap-skills
+	url = https://github.com/greensock/gsap-skills.git
+	shallow = true
