@@ -22,3 +22,7 @@
 	path = tools/gsap-skills
 	url = https://github.com/greensock/gsap-skills.git
 	shallow = true
+[submodule "tools/threeui"]
+	path = tools/threeui
+	url = https://github.com/MengTo/threeui.git
+	shallow = true

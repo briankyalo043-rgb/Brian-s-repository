@@ -10,6 +10,7 @@ Third-party projects, linked as git submodules. The code and licences belong to 
 | [ESPresense](https://github.com/ESPresense/ESPresense) | Room-level indoor positioning | AGPL 3.0 | ESP32 boards |
 | [taste-skill](https://github.com/Leonxlnx/taste-skill) | Design skills so coding agents build better looking pages | MIT | A coding agent; large (about 230 MB) |
 | [gsap-skills](https://github.com/greensock/gsap-skills) | Official GSAP animation skills for coding agents | MIT | A coding agent |
+| [threeui](https://github.com/MengTo/threeui) | Three.js components and shaders ([website](https://threeui.com)), Community edition | MIT (bundled fonts: SIL OFL) | Node.js |
 
 ## Download the code
 
@@ -18,6 +19,3 @@ git submodule update --init --depth 1              # all of them
 git submodule update --init --depth 1 tools/Kronos # just one
 ```
 
-## Websites
-
-- [threeui](https://threeui.com): Three.js components, templates and shaders
