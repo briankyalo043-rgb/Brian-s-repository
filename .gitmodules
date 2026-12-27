@@ -1,0 +1,16 @@
+[submodule "tools/FounderOS"]
+	path = tools/FounderOS
+	url = https://github.com/Bennettxai/FounderOS.git
+	shallow = true
+[submodule "tools/Kronos"]
+	path = tools/Kronos
+	url = https://github.com/shiyu-coder/Kronos.git
+	shallow = true
+[submodule "tools/Clouds-Against-Humanity"]
+	path = tools/Clouds-Against-Humanity
+	url = https://github.com/ChiefGyk3D/Clouds-Against-Humanity.git
+	shallow = true
+[submodule "tools/ESPresense"]
+	path = tools/ESPresense
+	url = https://github.com/ESPresense/ESPresense.git
+	shallow = true
