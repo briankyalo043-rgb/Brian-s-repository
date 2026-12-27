@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brian, actuarial science student in Nairobi</title>
+<meta name="claude:search" content="A one page portfolio for Brian, an actuarial science student. It has a live life annuity and assurance calculator with a survival curve, project write-ups and work history.">
 <meta name="description" content="Actuarial models, Python tools and web projects by Brian, a student at Multimedia University of Kenya.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5/index.css">
 <style>
@@ -158,7 +159,7 @@ function update(){
 }
 $('age').oninput=$('rate').oninput=update;
 addEventListener('resize',draw);
-update();
+const hot=window.claude?.hot,boot=d=>{if(d?.age){$("age").value=d.age;$("rate").value=d.rate}update()};hot?.snapshot(()=>({age:$("age").value,rate:$("rate").value}));hot?.ready?hot.ready(boot):boot(hot?.data);
 if(!calm)gsap.from('[data-in]',{y:24,opacity:0,stagger:.1,duration:.6,ease:'power2.out',clearProps:'all'});
 </script>
 </body>
