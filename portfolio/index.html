@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brian, actuarial science student in Nairobi</title>
+<meta name="description" content="Actuarial models, Python tools and web projects by Brian, a student at Multimedia University of Kenya.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5/index.css">
+<style>
+:root{--bg:#eef1ee;--ink:#10231d;--mute:#4c5f58;--line:#c4cec9;--deep:#0f2b23;--pale:#dfe9e3;--hot:#c8441f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Bricolage Grotesque Variable",system-ui,sans-serif}
+.w{max-width:1040px;margin:auto;padding:0 22px}
+nav.w{display:flex;justify-content:space-between;gap:16px;padding-top:20px;font-size:16px}
+nav a{margin-left:18px}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+h1,h2{line-height:1.04;letter-spacing:-.025em;margin:0 0 20px}
+h1{font-size:clamp(44px,8.5vw,96px);font-weight:750}
+h2{font-size:clamp(30px,4.6vw,52px);font-weight:700}
+h3{margin:0 0 6px;font-size:21px}
+p{max-width:58ch;margin:0 0 16px}
+section{padding:72px 0}section.w{padding:72px 22px}section.hero{padding:56px 22px 40px}
+.hero{padding:56px 0 40px}
+.btn{display:inline-block;background:var(--deep);color:#fff;padding:13px 20px;border-radius:6px;text-decoration:none;margin:6px 14px 0 0}
+.calc{background:var(--deep);color:#eef6f1}
+.two{display:grid;grid-template-columns:1fr 1.25fr;gap:44px;align-items:start}
+label{display:block;margin:18px 0 4px}
+input[type=range]{width:100%;accent-color:#f08a62;height:34px}
+output{font-weight:700}
+.nums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:22px}
+.nums b{display:block;font-size:clamp(22px,4vw,36px);font-variant-numeric:tabular-nums;color:#ffb496}
+.nums span{font-size:14px;line-height:1.35;display:block}
+canvas{width:100%;height:340px;display:block}
+.big{font-size:clamp(72px,16vw,180px);font-weight:750;line-height:.9;color:var(--hot);letter-spacing:-.04em}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:10px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+.band{background:var(--pale)}
+dl{margin:0}
+dl div{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+dt{font-weight:700}dd{margin:0}
+footer.w{padding-top:30px;padding-bottom:50px;color:var(--mute);font-size:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr;gap:28px}section,section.w{padding-top:52px;padding-bottom:52px}dl div{grid-template-columns:1fr;gap:4px}canvas{height:260px}}
+</style>
+</head>
+<body>
+<nav class="w"><strong>Brian</strong><span><a href="#work">Work</a><a href="#contact">Contact</a></span></nav>
+<main>
+<section class="hero w">
+<h1 data-in>I turn actuarial maths into code you can check.</h1>
+<p data-in>I'm Brian, an actuarial science student at Multimedia University of Kenya in Nairobi, preparing for the IFoA exams.</p>
+<p data-in><a class="btn" href="#live">Try a live model</a><a class="btn" href="https://github.com/briankyalo043-rgb/Brian-s-repository">See the code</a></p>
+</section>
+
+<section class="calc" id="live"><div class="w two">
+<div>
+<h2>Pick an age. Watch the price move.</h2>
+<p>AM92 ultimate mortality, the same basis as my Python package, running in your browser.</p>
+<label for="age">Age now: <output id="ageOut">60</output></label>
+<input id="age" type="range" min="20" max="90" value="60">
+<label for="rate">Interest a year: <output id="rateOut">4.0%</output></label>
+<input id="rate" type="range" min="1" max="10" step="0.5" value="4">
+<div class="nums" aria-live="polite">
+<div><b id="ann"></b><span>Annuity of 1 a year for life, paid in advance</span></div>
+<div><b id="ass"></b><span>Cost today of 1 paid at the end of the year of death</span></div>
+<div><b id="exp"></b><span>Expected further years of life</span></div>
+</div>
+</div>
+<div>
+<canvas id="chart" role="img" aria-label="Chance of still being alive at each later age"></canvas>
+<p>Chance of still being alive at each later age. AM92 describes UK assured male lives, so treat it as exam practice and not a Kenyan table.</p>
+</div>
+</div></section>
+
+<section class="w two" id="work">
+<div><h2>actkit</h2><p>Life tables, annuities, assurances, premiums, reserves and unit-linked profit testing. Plain Python, no dependencies, 52 tests.</p>
+<p><a href="https://github.com/briankyalo043-rgb/Brian-s-repository/tree/main/actuarial-toolkit">Read actkit</a></p></div>
+<table><caption style="text-align:left">Sample values at 4% interest</caption>
+<tr><th>Symbol</th><th>Meaning</th><th>Value</th></tr>
+<tr><td>ä<sub>40</sub></td><td>Life annuity at 40</td><td>20.005</td></tr>
+<tr><td>ä<sub>60</sub></td><td>Life annuity at 60</td><td>14.134</td></tr>
+<tr><td>ä<sub>70</sub></td><td>Life annuity at 70</td><td>10.375</td></tr>
+<tr><td>A<sub>40</sub></td><td>Whole life assurance at 40</td><td>0.23056</td></tr>
+</table>
+</section>
+
+<section class="band"><div class="w two">
+<div class="big" aria-label="Minus 38 percent">-38%</div>
+<div><h2>The trading idea that didn't work</h2>
+<p>I tested an entry rule on EURUSD 15 minute data from 2012 to 2022. Before costs it returned +93%. With a 1 pip cost it lost 38%.</p>
+<p>So the result says no edge, and it stays written down that way. The data is a free sample I haven't verified.</p>
+<p><a href="https://github.com/briankyalo043-rgb/Brian-s-repository/tree/main/trading-desk/backtest">See the backtest</a></p></div>
+</div></section>
+
+<section class="w two">
+<div><h2>A chat desk for African businesses</h2><p>An agent inbox and a customer chat page with live messages, in English, Kiswahili and French. AI only drafts. A person edits and sends.</p>
+<p><a href="https://github.com/briankyalo043-rgb/Brian-s-repository/tree/main/africa-support-desk">Open the project</a></p></div>
+<div><h2>A small AI video studio</h2><p>Three open source projects (FreeLLMAPI, VoiceStudio and OpenMontage) joined with the connecting pieces I added: narration, images and clips.</p>
+<p><a href="https://github.com/briankyalo043-rgb/Brian-s-repository/tree/main/ai-studio-stack">Open the project</a></p></div>
+</section>
+
+<section class="w">
+<h2>Where I've worked</h2>
+<dl>
+<div><dt>Nel Med Supplies</dt><dd>Four month industrial attachment in Accounts: Tally entries and voucher reports, bank reconciliation, salary payments, KRA bank entries, and product listings for the website.</dd></div>
+<div><dt>Office Assistant</dt><dd>June to November 2024.</dd></div>
+<div><dt>Volunteer Librarian</dt><dd>November 2024.</dd></div>
+<div><dt>Comicon Wholesalers</dt><dd>Risk Evaluator.</dd></div>
+<div><dt>Life Ministry</dt><dd>Office Accounts Assistant.</dd></div>
+</dl>
+</section>
+
+<section class="band"><div class="w">
+<h2>What I work with</h2>
+<dl>
+<div><dt>Actuarial</dt><dd>Life contingencies, profit testing, IFoA exam preparation.</dd></div>
+<div><dt>Code</dt><dd>Python, JavaScript, C++.</dd></div>
+<div><dt>Also learning</dt><dd>Cybersecurity and data analysis.</dd></div>
+</dl>
+</div></section>
+
+<section class="w" id="contact">
+<h2>Hiring an actuarial intern, or found a mistake in my maths?</h2>
+<p>Either way, I'd like to hear from you.</p>
+<a class="btn" href="https://github.com/briankyalo043-rgb">Find me on GitHub</a>
+</section>
+</main>
+<footer class="w">Built in Nairobi.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const mu=x=>{const t=(x-70)/50;return .00005887-.0004988*t+Math.exp(-4.363378+5.544956*t-.620345*(2*t*t-1))};
+const l={17:1};
+for(let x=17;x<=120;x++){let n=20,h=1/n,s=mu(x)+mu(x+1);for(let k=1;k<n;k++)s+=(k%2?4:2)*mu(x+k*h);l[x+1]=x===120?0:l[x]*Math.exp(-s*h/3)}
+const $=id=>document.getElementById(id),c=$('chart'),g=c.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches||!window.gsap;
+const state={ann:0,ass:0,exp:0,age:60};
+function draw(){
+  $('ann').textContent=state.ann.toFixed(3);$('ass').textContent=state.ass.toFixed(3);$('exp').textContent=state.exp.toFixed(1);
+  const r=devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;c.width=W*r;c.height=H*r;g.scale(r,r);
+  const a=state.age,at=y=>{const k=Math.floor(y);return l[k]+(y-k)*((l[k+1]??0)-l[k])},X=y=>30+(y-20)/100*(W-52),Y=p=>H-24-p*(H-40);
+  g.font='13px system-ui';g.fillStyle='#b9d0c5';g.strokeStyle='#2d5245';
+  [0,.5,1].forEach(p=>{g.beginPath();g.moveTo(30,Y(p));g.lineTo(W-8,Y(p));g.stroke();g.fillText(p*100+'%',0,Y(p)-4)});
+  [20,40,60,80,100,120].forEach(y=>g.fillText(y,X(y)-8,H-6));
+  g.beginPath();g.moveTo(X(a),Y(1));
+  for(let y=a;y<=120;y+=.5)g.lineTo(X(y),Y(at(y)/at(a)));
+  g.strokeStyle='#ffb496';g.lineWidth=3;g.stroke();
+  g.lineTo(X(a),Y(0));g.fillStyle='rgba(255,180,150,.14)';g.fill();
+}
+function update(){
+  const x=+$('age').value,i=+$('rate').value/100,v=1/(1+i);
+  let ann=0,ass=0,exp=.5;
+  for(let k=0;x+k<=120;k++){const p=l[x+k]/l[x];ann+=v**k*p;ass+=v**(k+1)*(l[x+k]-l[x+k+1])/l[x];if(k)exp+=p}
+  $('ageOut').textContent=x;$('rateOut').textContent=(i*100).toFixed(1)+'%';
+  const to={ann,ass,exp,age:x};
+  if(calm){Object.assign(state,to);draw()}else gsap.to(state,{...to,duration:.45,ease:'power2.out',overwrite:true,onUpdate:draw});
+}
+$('age').oninput=$('rate').oninput=update;
+addEventListener('resize',draw);
+update();
+if(!calm)gsap.from('[data-in]',{y:24,opacity:0,stagger:.1,duration:.6,ease:'power2.out',clearProps:'all'});
+</script>
+</body>
+</html>
