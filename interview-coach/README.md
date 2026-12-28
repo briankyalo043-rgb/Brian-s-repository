@@ -24,6 +24,12 @@ Keep the `local-ai` folder next to this one. See [TOOLS.md](TOOLS.md).
 | Whole CV cut at 5,000 characters | Picks the relevant parts | Better fit for small context |
 | Any web page could call the API | Local origin only | Privacy |
 
+## Also
+- STAR scores, follow-up questions and screen recording of your practice.
+- History is deleted after 30 days.
+- To host it online with logins, see [deploy/README.md](deploy/README.md).
+- Scanned CVs are not supported. Paste the text instead.
+
 A 1.5B model gives rough feedback. Treat it as a prompt to think, not a verdict.
 
 ## Test

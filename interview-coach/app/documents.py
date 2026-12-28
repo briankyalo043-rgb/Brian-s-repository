@@ -1,11 +1,14 @@
 """Read a CV or job description and pick the parts that matter for a question."""
 import io
 import re
+import zipfile
 
 from docx import Document
 from pypdf import PdfReader
 
 MAX_CHARS = 20000
+MAX_PAGES = 20
+MAX_UNZIPPED = 30 * 1024 * 1024
 STOP = {"the", "and", "you", "your", "for", "with", "that", "this", "have", "was", "are",
         "about", "tell", "time", "when", "what", "how", "why", "did", "describe", "would"}
 
@@ -13,8 +16,19 @@ STOP = {"the", "and", "you", "your", "for", "with", "that", "this", "have", "was
 def extract_text(name: str, data: bytes) -> str:
     suffix = name.lower().rsplit(".", 1)[-1]
     if suffix == "pdf":
-        text = "\n".join(page.extract_text() or "" for page in PdfReader(io.BytesIO(data)).pages)
+        if not data.startswith(b"%PDF"):
+            raise ValueError("That file is not a real PDF")
+        pages = PdfReader(io.BytesIO(data)).pages
+        if len(pages) > MAX_PAGES:
+            raise ValueError(f"Use a PDF with {MAX_PAGES} pages or fewer")
+        text = "\n".join(page.extract_text() or "" for page in pages)
     elif suffix == "docx":
+        try:
+            with zipfile.ZipFile(io.BytesIO(data)) as z:
+                if sum(i.file_size for i in z.infolist()) > MAX_UNZIPPED:
+                    raise ValueError("That document is too large when unpacked")
+        except zipfile.BadZipFile:
+            raise ValueError("That file is not a real DOCX")
         doc = Document(io.BytesIO(data))
         lines = [p.text for p in doc.paragraphs]
         # many CVs keep their content in tables
