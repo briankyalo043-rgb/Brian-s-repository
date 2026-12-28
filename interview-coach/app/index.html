@@ -11,6 +11,7 @@ pre{white-space:pre-wrap;background:#202637;padding:12px}
 </style>
 <h1>Interview Coach</h1>
 <p id="status">Ready</p>
+<button id="screen">Record practice session</button>
 
 <h3>Your CV</h3>
 <textarea id="cv"></textarea>
@@ -87,6 +88,35 @@ $('send').onclick = async () => {
   $('feedback').textContent = `${r.feedback}\n\nWords: ${d.words}` +
     (d.words_per_minute ? `, ${d.words_per_minute} per minute` : '') +
     `\nFillers: ${fillers}\nUsed a number: ${d.has_number ? 'yes' : 'no'}`;
+};
+
+let screenRec;
+$('screen').onclick = async () => {
+  if (screenRec && screenRec.state === 'recording') return screenRec.stop();
+  let view, mic;
+  try {
+    view = await navigator.mediaDevices.getDisplayMedia({video: true});
+    mic = await navigator.mediaDevices.getUserMedia({audio: true});
+  } catch (e) {
+    if (view) view.getTracks().forEach(t => t.stop());
+    $('status').textContent = 'Screen recording not allowed';
+    return;
+  }
+  const stream = new MediaStream([...view.getVideoTracks(), ...mic.getAudioTracks()]);
+  const parts = [];
+  screenRec = new MediaRecorder(stream);
+  screenRec.ondataavailable = e => parts.push(e.data);
+  screenRec.onstop = () => {
+    [...view.getTracks(), ...mic.getTracks()].forEach(t => t.stop());
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob(parts, {type: 'video/webm'}));
+    link.download = 'practice-session.webm';
+    link.click();
+    $('screen').textContent = 'Record practice session';
+  };
+  view.getVideoTracks()[0].onended = () => { if (screenRec.state === 'recording') screenRec.stop(); };
+  screenRec.start();
+  $('screen').textContent = 'Stop session recording';
 };
 
 $('show').onclick = async () => {
