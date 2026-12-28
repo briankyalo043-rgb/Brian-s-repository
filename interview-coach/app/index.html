@@ -1,0 +1,160 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interview Coach</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;background:#141821;color:#eee}
+textarea{width:100%;box-sizing:border-box;min-height:100px;background:#202637;color:#eee;border:1px solid #444;padding:8px}
+button{padding:9px 14px;margin:6px 6px 6px 0}
+pre{white-space:pre-wrap;background:#202637;padding:12px}
+#status{color:#f6c85f}
+</style>
+<h1>Interview Coach</h1>
+<p id="status">Ready</p>
+<form id="login" hidden>
+<input id="name" placeholder="Name" autocomplete="username">
+<input id="password" type="password" placeholder="Password" autocomplete="current-password">
+<button>Sign in</button>
+</form>
+<button id="logout" hidden>Sign out</button>
+<button id="screen">Record practice session</button>
+
+<h3>Your CV</h3>
+<textarea id="cv"></textarea>
+<input type="file" id="file" accept=".pdf,.docx,.txt">
+<h3>Job description</h3>
+<textarea id="job"></textarea>
+<button id="next">Ask me a question</button>
+
+<h3 id="question"></h3>
+<button id="rec">Record answer</button>
+<textarea id="answer" placeholder="Record, or type your answer. You can fix the transcript."></textarea>
+<button id="send">Get feedback</button>
+<button id="follow">Ask a follow-up</button>
+<p>AI feedback is a suggestion. Check it before relying on it.</p>
+<pre id="feedback"></pre>
+
+<button id="show">Show history</button>
+<button id="wipe">Delete history</button>
+<pre id="history"></pre>
+
+<script>
+const $ = id => document.getElementById(id);
+let recorder, seconds = 0;
+
+async function call(url, options, busy) {
+  $('status').textContent = busy || 'Working...';
+  try {
+    const r = await fetch(url, options);
+    const body = await r.json();
+    if (r.status === 401) $('login').hidden = false;
+    if (!r.ok) throw new Error(typeof body.detail === 'string' ? body.detail : 'Check your input');
+    $('status').textContent = 'Ready';
+    return body;
+  } catch (e) {
+    $('status').textContent = e.message;
+    throw e;
+  }
+}
+const json = data => ({method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)});
+const upload = (blob, name) => { const f = new FormData(); f.append('file', blob, name); return {method: 'POST', body: f}; };
+
+$('file').onchange = async () => {
+  const f = $('file').files[0];
+  if (f) $('cv').value = (await call('/document', upload(f, f.name), 'Reading file...')).text;
+};
+
+$('next').onclick = async () => {
+  await call('/context', json({cv: $('cv').value, job: $('job').value}));
+  const r = await call('/question', {method: 'POST'}, 'Thinking of a question...');
+  $('question').textContent = r.question;
+  $('answer').value = $('feedback').textContent = '';
+  seconds = 0;
+};
+
+$('rec').onclick = async () => {
+  if (recorder && recorder.state === 'recording') return recorder.stop();
+  const stream = await navigator.mediaDevices.getUserMedia({audio: true});
+  const parts = [], start = Date.now();
+  recorder = new MediaRecorder(stream);
+  recorder.ondataavailable = e => parts.push(e.data);
+  recorder.onstop = async () => {
+    stream.getTracks().forEach(t => t.stop());
+    $('rec').textContent = 'Record answer';
+    seconds = (Date.now() - start) / 1000;
+    const r = await call('/transcribe', upload(new Blob(parts), 'answer.webm'), 'Transcribing...');
+    $('answer').value = r.text;
+  };
+  recorder.start();
+  $('rec').textContent = 'Stop recording';
+  $('status').textContent = 'Recording your mic';
+};
+
+$('send').onclick = async () => {
+  const r = await call('/feedback', json({answer: $('answer').value, seconds}), 'Reading your answer...');
+  const d = r.delivery;
+  const scores = Object.entries(r.scores).map(([k, v]) => `${k} ${v}/2`).join(', ') || 'not scored';
+  const fillers = Object.entries(d.fillers).map(([w, n]) => `${w} x${n}`).join(', ') || 'none';
+  $('feedback').textContent = `STAR: ${scores}\n\n${r.feedback}\n\nWords: ${d.words}` +
+    (d.words_per_minute ? `, ${d.words_per_minute} per minute` : '') +
+    `\nFillers: ${fillers}\nUsed a number: ${d.has_number ? 'yes' : 'no'}`;
+};
+
+let screenRec;
+$('screen').onclick = async () => {
+  if (screenRec && screenRec.state === 'recording') return screenRec.stop();
+  let view, mic;
+  try {
+    view = await navigator.mediaDevices.getDisplayMedia({video: true});
+    mic = await navigator.mediaDevices.getUserMedia({audio: true});
+  } catch (e) {
+    if (view) view.getTracks().forEach(t => t.stop());
+    $('status').textContent = 'Screen recording not allowed';
+    return;
+  }
+  const stream = new MediaStream([...view.getVideoTracks(), ...mic.getAudioTracks()]);
+  const parts = [];
+  screenRec = new MediaRecorder(stream);
+  screenRec.ondataavailable = e => parts.push(e.data);
+  screenRec.onstop = () => {
+    [...view.getTracks(), ...mic.getTracks()].forEach(t => t.stop());
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob(parts, {type: 'video/webm'}));
+    link.download = 'practice-session.webm';
+    link.click();
+    $('screen').textContent = 'Record practice session';
+  };
+  view.getVideoTracks()[0].onended = () => { if (screenRec.state === 'recording') screenRec.stop(); };
+  screenRec.start();
+  $('screen').textContent = 'Stop session recording';
+};
+
+$('follow').onclick = async () => {
+  const r = await call('/followup', {method: 'POST'}, 'Thinking of a follow-up...');
+  $('question').textContent = r.question;
+  $('answer').value = $('feedback').textContent = '';
+  seconds = 0;
+};
+
+$('login').onsubmit = async e => {
+  e.preventDefault();
+  await call('/login', json({name: $('name').value, password: $('password').value}), 'Signing in...');
+  $('password').value = '';
+  $('login').hidden = true;
+  $('logout').hidden = false;
+};
+$('logout').onclick = async () => { await call('/logout', {method: 'POST'}); location.reload(); };
+fetch('/state').then(r => {
+  if (r.status === 401) $('login').hidden = false;
+});
+
+$('show').onclick = async () => {
+  const rows = await call('/history');
+  $('history').textContent = rows.map(h => `${new Date(h.at * 1000).toLocaleString()}\nQ: ${h.question}\nA: ${h.answer}\n${h.feedback}`).join('\n\n---\n\n') || 'Nothing yet';
+};
+$('wipe').onclick = async () => {
+  if (!confirm('Delete all saved answers?')) return;
+  await call('/history', {method: 'DELETE'});
+  $('history').textContent = '';
+};
+</script>

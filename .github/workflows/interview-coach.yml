@@ -1,0 +1,28 @@
+name: interview-coach tests
+on:
+  push:
+    paths: ["interview-coach/**", ".github/workflows/interview-coach.yml"]
+  pull_request:
+    paths: ["interview-coach/**"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:17-alpine
+        env: {POSTGRES_PASSWORD: test}
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    defaults:
+      run: {working-directory: interview-coach}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements-hosted.txt -r requirements-dev.txt
+      - run: python -m pytest -q
+      - run: python -m pytest -q
+        env: {DATABASE_URL: "postgresql://postgres:test@localhost/postgres"}
+      - run: docker build -t coach .
