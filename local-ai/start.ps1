@@ -11,7 +11,7 @@ $models = @{
     better = "Qwen/Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M"
 }
 
-$free = (Get-PSDrive -Name $env:SystemDrive.TrimEnd(":")).Free / 1GB
+$free = (Get-Item $PSScriptRoot).PSDrive.Free / 1GB
 Write-Host ("Free space: {0:N1} GB" -f $free)
 
 $bin = Join-Path $PSScriptRoot "bin"
