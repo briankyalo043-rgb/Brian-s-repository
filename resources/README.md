@@ -12,6 +12,7 @@ Collected from TikTok posts, December 2026. Not installed or tested here. Tradin
 
 | [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) | Google engine for running models on device | For app developers |
 | [ml-intern](https://github.com/huggingface/ml-intern) | Hugging Face agent for ML tasks | README describes it in the past tense, so check it is maintained. Needs tokens |
+| [awesome-uncensored-ai-apis](https://github.com/RitOnchain/awesome-uncensored-ai-apis) | List of uncensored and abliterated models, APIs and local setups (from a TikTok) | Not checked. Safety filters are removed, so verify answers. Never send keys or personal data to unknown free APIs |
 
 ## Study and learning
 | Tool | What it is | Watch out |
