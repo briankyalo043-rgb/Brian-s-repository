@@ -15,3 +15,9 @@ My trading portfolio: a research-only desk for Claude Code with written risk rul
 
 ## resources
 AI, video, marketing and email tools to explore. Trading tools are listed in [trading-desk/TOOLS.md](trading-desk/TOOLS.md). See [resources/README.md](resources/README.md).
+
+## money-plan
+Income lanes, a 30-day start, 12-month milestones, money rules and reusable prompts. See [money-plan/README.md](money-plan/README.md).
+
+## claude-kit
+21 Claude skills, tools and plugins with an installer. See [claude-kit/README.md](claude-kit/README.md). Security tools and apps are listed in [resources/SECURITY-AND-APPS.md](resources/SECURITY-AND-APPS.md).
