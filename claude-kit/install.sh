@@ -34,3 +34,16 @@ ask marketingskills "claude plugin marketplace add coreyhaines31/marketingskills
 ask "claude-skills (engineering bundle)" "claude plugin marketplace add alirezarezvani/claude-skills && claude plugin install engineering-skills@claude-code-skills"
 ask "claude-for-legal (adds marketplace; pick plugins with /plugin)" "claude plugin marketplace add anthropics/claude-for-legal"
 ask financial-services "claude plugin marketplace add anthropics/financial-services && claude plugin install financial-analysis@claude-for-financial-services"
+
+# Second batch
+ask taste-skill "npx skills add https://github.com/Leonxlnx/taste-skill"
+ask emil-design-skills "npx skills add emilkowalski/skills"
+ask impeccable "npx impeccable skills install"
+ask i-have-adhd "claude plugin marketplace add ayghri/i-have-adhd && claude plugin install i-have-adhd@i-have-adhd"
+skill prompt-master nidhinjs/prompt-master
+ask unslop "claude plugin marketplace add heydamir/unslop && claude plugin install unslop@heydamir"
+ask brag "claude plugin marketplace add latent-spaces/brag && claude plugin install brag@brag"
+ask "planning-with-files (adds hooks that run automatically)" "claude plugin marketplace add OthmanAdi/planning-with-files && claude plugin install planning-with-files@planning-with-files"
+ask obsidian-skills "claude plugin marketplace add obsidianmd/obsidian-skills && claude plugin install obsidian@obsidian-skills"
+ask understand-anything "claude plugin marketplace add Egonex-AI/Understand-Anything && claude plugin install understand-anything"
+ask "skill-creator (Anthropic example skills)" "claude plugin marketplace add anthropics/skills && claude plugin install example-skills@anthropic-agent-skills"
