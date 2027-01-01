@@ -1,12 +1,13 @@
 # Runs a small AI model on your own laptop using llama.cpp (CPU only).
 # First run needs internet. After that it works offline.
-param([ValidateSet("small","better")][string]$Size = "better")
+param([ValidateSet("small","better","qwen38")][string]$Size = "qwen38")
 
 $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $ProgressPreference = "SilentlyContinue"
 
 $models = @{
+    qwen38 = "empero-ai/Qwen3.8-2B-Distill-GGUF:Q4_K_M"
     small  = "Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q4_K_M"
     better = "Qwen/Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M"
 }
@@ -35,4 +36,4 @@ $env:LLAMA_CACHE = Join-Path $PSScriptRoot "models"
 
 Write-Host "Starting. When it says it's listening, open http://127.0.0.1:8080"
 Write-Host "Press Ctrl+C to stop."
-& $server.FullName -hf $models[$Size] --host 127.0.0.1 --port 8080 -c 2048 -t 2
+& $server.FullName -hf $models[$Size] --host 127.0.0.1 --port 8080 -c 4096 -t 2
