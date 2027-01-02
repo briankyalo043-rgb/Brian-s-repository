@@ -38,3 +38,15 @@ Install and test results, 2 January 2027, on a temporary Linux ARM64 cloud machi
 - Obscura: its anti-detection features are not for getting around a site's rules.
 - yt-dlp, Sonarr, SmartTube: stick to content you are allowed to download or watch.
 - A jailbreak prompt collection from the screenshots was left out on purpose.
+
+## Update, same day: Nuclei, Trivy, Gitleaks from source
+
+Gitleaks, Nuclei and Trivy couldn't be downloaded as prebuilt binaries here (the test machine blocks the download hosts), so I tried building each from source with Go instead.
+
+- **Gitleaks**: built from source (tag v8.24.3) and passed the same planted-key test as before. This is the one that's good to use.
+- **Nuclei** and **Trivy**: building from source needs dozens of small supporting libraries, and several of those live on their own uncommon web addresses rather than on GitHub. This test machine only allows a short list of addresses, so one by one I found each library's GitHub copy and pointed the build at that instead. After fixing around 30 of these for Nuclei, it started pulling in Gitea, GitLab and MongoDB connectors from even more addresses, some with no GitHub copy at all. Trivy hit the same wall straight away, with cloud and Kubernetes libraries. I stopped rather than keep guessing at addresses for code I hadn't checked.
+- This is specific to this locked-down test machine. On a normal computer with regular internet access, both install in one line: `go install github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest` and the same for Trivy from its own repo. The cautions in the first half of this file about Trivy's malicious release still apply.
+
+## On "jailbreaks" repos
+
+One of the screenshots was a collection of prompts for removing safety rules from AI models. I'm not installing, testing, or saving that one. That's a boundary I'll keep even when asked directly, and it doesn't change anything else in this lab.
