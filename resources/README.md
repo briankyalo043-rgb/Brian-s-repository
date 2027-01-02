@@ -36,3 +36,5 @@ Collected from TikTok posts, December 2026. Not installed or tested here. Tradin
 
 ## EveryGen (everygen.ai)
 No official GitHub repo found (searched 23 Dec 2026). It is a hosted service: MCP address `https://everygen.ai/api/mcp`, sign in with OAuth, paid plan. `everygen-ai.com` and its GitHub repo are a different company.
+
+Repos and URL tricks from TikTok, January 2027: [github-finds.md](github-finds.md).
